@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인우의 드래곤 잉글리시 놀이터 · Inwoo's Dragon English Lab</title>
+<meta name="description" content="8세 인우를 위한 신나는 영어 말하기·읽기 놀이터. 드래곤 어드벤처 이야기, 원서 책장 14권, 역할극·질문 게임, 30분 수업 루틴, 부모·튜터 가이드. 숙제 0 · 시험 0 · 빨간펜 0.">
+<meta name="theme-color" content="#1F5C4B">
+<meta property="og:title" content="🐉 인우의 드래곤 잉글리시 놀이터">
+<meta property="og:description" content="드래곤과 함께 읽고 말하는 영어 놀이터 — Dragon LV 1000까지!">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F5C4B'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-brand">
+      <div class="mascot-wrap">
+        <div class="mascot" id="mascot" aria-hidden="true">
+        <svg viewBox="0 0 130 125" role="img">
+          <path d="M28 44 q-6 -26 12 -34 q0 16 12 26z" fill="#F5B73B"/>
+          <path d="M96 44 q6 -26 -12 -34 q0 16 -12 26z" fill="#F5B73B"/>
+          <ellipse cx="62" cy="58" rx="40" ry="38" fill="#3FB5A6"/>
+          <ellipse cx="62" cy="74" rx="27" ry="22" fill="#DFF7F2"/>
+          <circle cx="46" cy="54" r="11" fill="#FFFDF2"/><circle cx="78" cy="54" r="11" fill="#FFFDF2"/>
+          <circle cx="48" cy="56" r="5.5" fill="#1F3A33"/><circle cx="80" cy="56" r="5.5" fill="#1F3A33"/>
+          <circle cx="49.5" cy="54" r="2" fill="#FFFFFF"/><circle cx="81.5" cy="54" r="2" fill="#FFFFFF"/>
+          <circle cx="40" cy="84" r="3.6" fill="#F5B73B"/><circle cx="84" cy="84" r="3.6" fill="#F5B73B"/>
+          <path d="M50 90 q12 12 24 0" fill="none" stroke="#1F3A33" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="27" cy="72" r="6" fill="#F08A5D" opacity=".55"/><circle cx="97" cy="72" r="6" fill="#F08A5D" opacity=".55"/>
+          <path d="M100 92 q16 8 12 22" stroke="#3FB5A6" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <circle cx="113" cy="114" r="7" fill="#3FB5A6"/>
+        </svg>
+        </div>
+        <span class="mascot-bubble" id="mascotBubble" aria-hidden="true">Roar-some!</span>
+      </div>
+      <div class="hero-title">
+        <p class="kicker">Inwoo's Dragon English Lab</p>
+        <h1>인우의 드래곤 <span>잉글리시</span> 놀이터</h1>
+        <p class="hero-sub">읽고, 말하고, 상상하며 🐉 Dragon LV 1000까지!</p>
+      </div>
+    </div>
+    <div class="lv-card" id="lvCard" aria-label="드래곤 레벨">
+      <div class="lv-top">
+        <span class="lv-label">🐉 Dragon LV</span>
+        <span class="lv-num"><b id="lvNow">0</b> / 1000</span>
+      </div>
+      <div class="lv-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-label="Dragon LV 진행"><span id="lvFill"></span></div>
+      <p class="lv-note" id="lvNote">말하면 +100! 별을 모아 LV 1000에 도전해요.</p>
+    </div>
+  </div>
+</header>
+
+<div class="top-sticky" id="topSticky">
+  <header class="evo-bar" aria-label="드래곤 진화 진행">
+    <div class="wrap evo-inner">
+      <div class="evo-stages" id="evoStages" aria-label="진화 단계: Egg → Baby Dragon → Sky Rider → Dragon LV 1000"></div>
+      <div class="evo-mid">
+        <div class="evo-track" id="evoTrack" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-label="Dragon LV 1000 진행"><span id="evoFill"></span></div>
+        <div class="evo-meta">
+          <span class="evo-lv">LV <b id="evoLv">0</b><span class="evo-max"> / 1000</span></span>
+          <span class="evo-next" id="evoNext">다음 진화: 🐣 Baby Dragon (LV 200)</span>
+        </div>
+      </div>
+      <div class="evo-actions">
+        <button type="button" class="evo-btn" id="badgeBtn" aria-haspopup="dialog" aria-controls="badgeDrawer">🏅 배지 <b id="badgeCount">0/8</b></button>
+        <button type="button" class="evo-btn sfx-btn" id="sfxToggle" aria-pressed="true" aria-label="효과음 끄기" title="효과음 켜기/끄기">🔊</button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabbar" aria-label="놀이터 메뉴">
+    <div class="wrap tabbar-inner" role="tablist">
+      <button class="tab is-active" id="tabbtn-adventure" role="tab" aria-selected="true" aria-controls="tab-adventure" data-tab="adventure"><span class="tab-emoji">🐉</span>드래곤 어드벤처</button>
+      <button class="tab" id="tabbtn-books" role="tab" aria-selected="false" aria-controls="tab-books" data-tab="books"><span class="tab-emoji">📚</span>인우의 원서 책장</button>
+      <button class="tab" id="tabbtn-talk" role="tab" aria-selected="false" aria-controls="tab-talk" data-tab="talk"><span class="tab-emoji">🎭</span>역할극 &amp; 질문 게임</button>
+      <button class="tab" id="tabbtn-routine" role="tab" aria-selected="false" aria-controls="tab-routine" data-tab="routine"><span class="tab-emoji">⏰</span>30분 수업 루틴</button>
+      <button class="tab" id="tabbtn-guide" role="tab" aria-selected="false" aria-controls="tab-guide" data-tab="guide"><span class="tab-emoji">💌</span>부모·튜터 가이드</button>
+    </div>
+  </nav>
+</div>
+
+<main class="wrap main">
+
+  <!-- ============ TAB 1: 드래곤 어드벤처 ============ -->
+  <section id="tab-adventure" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabbtn-adventure">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">🐉 Interactive Speaking Stories</span>
+        <h2>드래곤 어드벤처</h2>
+        <p>이야기를 읽고, 생각을 말해요. 어떤 대답이든 다 길이 있어요 — 틀린 대답은 없어요! 🌟</p>
+      </div>
+    </div>
+    <div id="storyPicker" class="story-grid" role="group" aria-label="이야기 고르기"></div>
+    <div id="stage" class="stage"></div>
+  </section>
+
+  <!-- ============ TAB 2: 인우의 원서 책장 ============ -->
+  <section id="tab-books" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-books">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">📚 14 Books Picked for Inwoo</span>
+        <h2>인우의 원서 책장</h2>
+        <p>AR(Accelerated Reader) 수준에 맞춘 14권. 읽고 싶은 걸 인우가 골라요. 질문을 눌러 영어로 들어보세요!</p>
+      </div>
+    </div>
+    <div id="bookFilters" class="filter-pills" role="group" aria-label="책 거르기"></div>
+    <div id="bookGrid" class="book-grid"></div>
+  </section>
+
+  <!-- ============ TAB 3: 역할극 & 질문 게임 ============ -->
+  <section id="tab-talk" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-talk">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">🎭 Talk &amp; Play</span>
+        <h2>역할극 &amp; 질문 게임</h2>
+        <p>역할·상황·첫 문장을 뽑아서 놀아요. 그리고 인우가 직접 엄마·튜터에게 질문을 만들어요!</p>
+      </div>
+    </div>
+
+    <article class="card" aria-labelledby="ttl-roleplay">
+      <h2 id="ttl-roleplay" style="margin:0;font-size:1.25rem;font-weight:900;color:var(--forest);">🎬 역할극 카드 뽑기 <small style="font-weight:600;font-size:.8rem;color:var(--ink-mute);">Pick a Role · Situation · Sentence Starter</small></h2>
+      <div class="pick-grid">
+        <div class="pick-panel">
+          <h3>🕵️ Pick a Role <small>역할</small></h3>
+          <div id="roleOpts" class="pick-opts" role="group" aria-label="역할 고르기"></div>
+        </div>
+        <div class="pick-panel">
+          <h3>🌋 Pick a Situation <small>상황</small></h3>
+          <div id="sitOpts" class="pick-opts" role="group" aria-label="상황 고르기"></div>
+        </div>
+        <div class="pick-panel">
+          <h3>💬 Sentence Starter <small>첫 문장</small></h3>
+          <div id="starterOpts" class="pick-opts" role="group" aria-label="첫 문장 고르기"></div>
+        </div>
+      </div>
+      <div id="missionResult" class="mission-result" aria-live="polite"></div>
+      <div id="roleCheer" class="cheer-bubble" hidden></div>
+    </article>
+
+    <article class="card" aria-labelledby="ttl-questionmaker">
+      <h2 id="ttl-questionmaker" style="margin:0;font-size:1.25rem;font-weight:900;color:var(--forest);">❓ 인우가 질문 만들기 <small style="font-weight:600;font-size:.8rem;color:var(--ink-mute);">Ask Mom or Tutor!</small></h2>
+      <p style="margin:6px 0 0;color:var(--ink-soft);font-size:.9rem;font-weight:600;">질문 단어를 고르면 멋진 영어 질문이 만들어져요. 엄마나 튜터에게 직접 물어보세요!</p>
+      <div id="qmWordPills" class="qm-wordpills" role="group" aria-label="질문 단어 고르기"></div>
+      <div id="qmCard" class="qm-card" aria-live="polite"></div>
+      <div id="qmCheer" class="cheer-bubble" hidden></div>
+    </article>
+  </section>
+
+  <!-- ============ TAB 4: 30분 수업 루틴 ============ -->
+  <section id="tab-routine" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-routine">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">⏰ For Tutor &amp; Mom</span>
+        <h2>30분 수업 루틴</h2>
+        <p>매 수업 같은 흐름으로 반복해요. 타이머는 서두르라고 있는 게 아니라 흐름을 놓치지 않게 돕는 다정한 안내예요.</p>
+      </div>
+    </div>
+
+    <div class="routine-note">
+      <span class="rn-emoji">🕊️</span>
+      <span>이 타이머는 <b>엄마·튜터용 참고 시계</b>예요. 아이에게 보여주며 재촉하지 않아도 괜찮아요. 30분이 지나도 괜찮아요!</span>
+    </div>
+
+    <div id="routineActs" class="acts-grid"></div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="timer-card">
+        <div class="timer-clock-wrap">
+          <div class="timer-clock" id="timerClock" aria-live="off">00:00</div>
+          <div class="timer-act" id="timerAct">☀️ 0–5분 Warm-up · 준비됐나요?</div>
+        </div>
+        <div>
+          <div class="seg-bar" id="segBar" aria-hidden="true"></div>
+          <div class="seg-labels" id="segLabels" aria-hidden="true"></div>
+          <div class="timer-actions">
+            <button type="button" class="btn btn-teal" id="timerStartBtn">▶ 타이머 시작</button>
+            <button type="button" class="btn btn-soft btn-sm" id="timerPauseBtn" disabled>⏸ 잠깐 멈춤</button>
+            <button type="button" class="btn btn-soft btn-sm" id="timerResetBtn">↺ 처음으로</button>
+          </div>
+          <p class="timer-note">⏳ 시간은 거꾸로 가지 않고 그냥 흘러가요. 지금 진행 중인 활동 카드가 노랗게 빛나요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-grid" style="margin-top:20px;">
+      <article class="card wait-card" aria-labelledby="ttl-wait">
+        <h3 id="ttl-wait" class="wait-title">🤫 5초 기다려 주기</h3>
+        <p class="wait-desc">질문한 뒤 5초를 세어 주세요. 아이가 생각할 시간이에요. 조급한 마음이 들 때 이 버튼을 눌러요!</p>
+        <div class="wait-circle" id="waitCircle" aria-live="polite">5</div>
+        <button type="button" class="btn btn-gold" id="waitBtn">🤫 5초 세기 시작</button>
+        <div class="wait-phrases" id="waitPhrases" hidden></div>
+      </article>
+
+      <article class="card sticker-card" aria-labelledby="ttl-sticker">
+        <div class="sticker-head">
+          <h3 id="ttl-sticker">🌟 오늘의 구체 칭찬 스티커</h3>
+          <span class="sticker-count" id="stickerCount">0 / 3</span>
+        </div>
+        <p style="margin:0 0 12px;color:var(--ink-soft);font-size:.88rem;font-weight:600;">Wrap-up에서 구체적으로 칭찬한 만큼 스티커를 눌러 붙여 주세요. 스티커를 누르면 반짝!</p>
+        <div id="stickerGrid" class="sticker-grid"></div>
+        <div class="sticker-custom">
+          <input type="text" id="customStickerInput" maxlength="60" placeholder="오늘의 칭찬 한 줄 (예: You said 'gigantic'!)" aria-label="오늘의 칭찬 한 줄 적기">
+          <button type="button" class="btn btn-soft btn-sm" id="customStickerAdd">＋ 스티커 만들기</button>
+        </div>
+        <div id="customStickers" class="custom-stickers"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ TAB 5: 부모·튜터 가이드 ============ -->
+  <section id="tab-guide" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-guide">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">💌 For Mom · Dad · Tutor</span>
+        <h2>부모·튜터 가이드</h2>
+        <p>PDF(2026.12.20)의 원칙을 그대로 담았어요. 튜터에게 보낼 영문 브리프를 한 번에 복사하세요.</p>
+      </div>
+    </div>
+
+    <div class="guide-banner">
+      <span class="gb-kicker">이 플랜의 한 문장</span>
+      <p class="gb-line">“영어를 다시 좋아하게 만드는 것이 첫 번째 목표입니다. 실력은 그다음에 자연스럽게 따라옵니다.”</p>
+      <p class="gb-sub">그래서 첫 세 달의 성공 기준은 점수가 아니라 — 아이가 수업을 기다리고, 먼저 말을 거는 것입니다.</p>
+      <div class="rule-chips">
+        <span>📚 숙제 0</span><span>📝 시험 0</span><span>✏️ 즉석 문법 교정 금지</span><span>🖍️ 빨간펜 0</span>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <article class="card guide-card">
+        <h3>📋 Tutor Brief <small style="font-size:.74rem;font-weight:700;color:var(--ink-mute);">PDF 3쪽 · 그대로 복사해서 보내세요</small></h3>
+        <p class="gc-sub">첫 수업 전에 튜터에게 보낼 영문 안내문이에요. 'Tutor Brief 복사'를 누르면 인우 프로필·DO's·DON'Ts·Recasting·수업 흐름·If he freezes·책 목록·인사 메시지가 한 번에 복사돼요.</p>
+        <div class="brief-actions">
+          <button type="button" class="btn btn-gold" id="copyBriefBtn">📋 Copy Tutor Brief (English)</button>
+          <button type="button" class="btn btn-soft btn-sm" id="copyMessageBtn">💬 인사 메시지만 복사</button>
+        </div>
+        <details class="brief-details">
+          <summary>👀 Tutor Brief 미리보기 (펼쳐 보기)</summary>
+          <pre class="brief-preview" id="briefPreview"></pre>
+        </details>
+      </article>
+
+      <article class="card guide-card">
+        <h3>🏠 집에서 매일 10분 · “듣고 따라 읽기” 오디오북 루틴</h3>
+        <p class="gc-sub">엄마가 영어를 잘하지 않아도 괜찮아요. 오디오가 읽어주고, 아이는 따라 하고, 마지막에 질문 1개만! (PDF 4쪽)</p>
+        <ol class="routine-steps" id="audiobookSteps"></ol>
+        <div class="routine-rules" id="audiobookRules"></div>
+        <p class="apps-note" id="audiobookApps"></p>
+      </article>
+    </div>
+
+    <article class="card guide-card" style="margin-top:20px;">
+      <h3>🌍 1:1 원어민 플랫폼 비교 · 추천 1순위</h3>
+      <p class="gc-sub">2026년 12월 20일 확인, 가격은 프로모션·환율·결제 기간에 따라 달라지니 실제 결제 화면의 최종 금액을 확인하세요. 확인되지 않은 항목은 '미확인'으로 표시했어요.</p>
+      <div class="platforms" id="platformList"></div>
+      <p class="price-note" id="priceNote">출처: PDF 4쪽(2026.12.20 확인). 캠블리 키즈 공식 요금·커리큘럼 페이지(2026.10–12), Cambly Kids Help Center·교사 안내, Novakid 공식 가격 페이지(2026.12), 제3자 결제창 확인(2026.07), Ringle Teens 공식 수강권 가격·학부모 FAQ(2026.11–12), EBSpeak Junior 공식 페이지(2026.10), Epic!·리딩게이트 가격(앱스토어·공식 페이지 2026.10–11). 가격·구성은 변동될 수 있어요.</p>
+    </article>
+
+    <div class="guide-grid">
+      <article class="card guide-card">
+        <h3>🥇 추천 1순위 — 캠블리 키즈(Cambly Kids)</h3>
+        <ul class="reasons-list" id="reasonsList"></ul>
+        <p class="pay-tips" id="paymentTips"></p>
+      </article>
+      <article class="card guide-card">
+        <h3>✅ 첫 수업 준비 체크리스트</h3>
+        <ul class="checklist" id="firstLessonChecklist"></ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-brand">🐉 인우의 드래곤 잉글리시 놀이터 · Inwoo's Dragon English Lab</p>
+    <p>인우의 모든 기록(Dragon LV · 고른 책 · 칭찬 스티커)은 이 기기 안(localStorage)에만 저장돼요. 외부 계정 · 업로드 · 추적 없음.</p>
+    <p>숙제 0 · 시험 0 · 빨간펜 0 — 읽는 즐거움을 먼저 🌱</p>
+  </div>
+</footer>
+
+<div class="badge-backdrop" id="badgeBackdrop"></div>
+<aside class="badge-drawer" id="badgeDrawer" role="dialog" aria-modal="true" aria-labelledby="badgeDrawerTitle" aria-hidden="true">
+  <div class="badge-drawer-head">
+    <div>
+      <span class="section-kicker">🏅 Badge Collection</span>
+      <h2 id="badgeDrawerTitle">인우의 배지 보관함</h2>
+      <p class="badge-summary" id="badgeSummary">0 / 8 모음</p>
+    </div>
+    <button type="button" class="drawer-close" id="badgeCloseBtn" aria-label="배지 보관함 닫기">✕</button>
+  </div>
+  <div class="badge-grid" id="badgeGrid"></div>
+  <p class="badge-note">🌟 배지는 말하고, 고르고, 기록을 남길 때마다 차근차근 모여요. 잃어버리는 배지는 하나도 없어요!</p>
+</aside>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<div class="celebrate" id="celebrate" hidden role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
+  <div class="celebrate-card">
+    <div class="ce-emoji">🐉✨</div>
+    <h2 id="celebrateTitle">Dragon LV 1000!</h2>
+    <p>인우는 진짜 드래곤 마스터예요!<br>말하고, 상상하고, 이야기를 완성했어요. 만세!</p>
+    <button type="button" class="btn btn-gold" id="celebrateBtn">🎉 만세!</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
